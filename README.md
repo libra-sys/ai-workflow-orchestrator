@@ -138,6 +138,55 @@ print(f"PR 链接：{result.pr_url}")
 | `drafter` | 技术图表生成 | [skills/drafter/](skills/drafter/) | 参考技术文档可视化最佳实践 |
 | `kb-retriever` | 知识库检索 | [skills/kb-retriever/](skills/kb-retriever/) | 参考 RAG 和信息检索社区实践 |
 
+## 📋 规则文件 (Rules)
+
+每个 Agent 都有对应的规则文件，存放在 `rules/` 目录下，定义了 Agent 的工作流程、质量标准和约束条件。
+
+### 核心层规则
+
+| 规则文件 | 对应 Agent | 功能描述 |
+|----------|------------|----------|
+| `workflow-orchestrator.md` | workflow-orchestrator | 工作流编排专家 |
+| `bug-fixer.md` | bug-fixer | Python Bug 修复专家 |
+| `issue-analyzer.md` | issue-analyzer | Issue 深度分析专家 |
+| `cpp-fixer.md` | cpp-fixer | C++ 代码修复专家 |
+
+### 调试层规则
+
+| 规则文件 | 对应 Agent | 功能描述 |
+|----------|------------|----------|
+| `cpp-debugger.md` | cpp-debugger | C++ 调试专家 |
+| `debugger.md` | debugger | 通用调试专家 |
+
+### 质量保障层规则
+
+| 规则文件 | 对应 Agent | 功能描述 |
+|----------|------------|----------|
+| `code-reviewer.md` | code-reviewer | Python 代码审查专家 |
+| `cpp-reviewer.md` | cpp-reviewer | C++ 代码审查专家 |
+| `code-quality-reviewer.md` | code-quality-reviewer | 代码质量审查专家 |
+| `security-reviewer.md` | security-reviewer | 安全审查专家 |
+| `performance-reviewer.md` | performance-reviewer | 性能审查专家 |
+| `regression-guard.md` | regression-guard | 回归测试守护专家 |
+| `test-writer.md` | test-writer | 测试用例编写专家 |
+| `multi-round-reviewer.md` | multi-round-reviewer | 多轮审查协调专家 |
+
+### 交付层规则
+
+| 规则文件 | 对应 Agent | 功能描述 |
+|----------|------------|----------|
+| `pr-creator.md` | pr-creator | PR 创建专家 |
+| `quality-gate.md` | quality-gate | 质量关卡专家 |
+| `quality-pipeline.md` | quality-pipeline | 质量流水线专家 |
+| `upstream-tracker.md` | upstream-tracker | 上游变更追踪专家 |
+
+### 辅助层规则
+
+| 规则文件 | 对应 Agent | 功能描述 |
+|----------|------------|----------|
+| `codebase-navigator.md` | codebase-navigator | 代码库导航专家 |
+| `build-system-expert.md` | build-system-expert | 构建系统专家 |
+
 ## 📚 文档
 
 - [完整说明文档](docs/workflow-orchestrator-说明文档.docx)
