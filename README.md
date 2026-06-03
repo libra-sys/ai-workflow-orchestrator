@@ -101,16 +101,42 @@ print(f"PR 链接：{result.pr_url}")
 
 ## 🛠️ 技能包 (Skills)
 
-| 技能名称 | 功能描述 |
-|----------|----------|
-| `bug-fixer` | Python Bug 修复专家 |
-| `cpp-fixer` | C++ 代码修复专家 |
-| `build-system-expert` | 构建系统专家 |
-| `code-reviewer` | 代码审查专家 |
-| `test-writer` | 测试用例编写 |
-| `regression-guard` | 回归测试守护 |
-| `pr-creator` | PR 创建专家 |
-| ... | 更多技能 |
+### 核心技能（原创）
+
+| 技能名称 | 功能描述 | 文件位置 |
+|----------|----------|----------|
+| `workflow-orchestrator` | 工作流编排专家 | [agents/workflow-orchestrator.md](agents/workflow-orchestrator.md) |
+| `bug-fixer` | Python Bug 修复专家 | [agents/bug-fixer.md](agents/bug-fixer.md) |
+| `issue-analyzer` | Issue 深度分析专家 | [agents/issue-analyzer.md](agents/issue-analyzer.md) |
+| `cpp-fixer` | C++ 代码修复专家 | [agents/cpp-fixer.md](agents/cpp-fixer.md) |
+| `cpp-debugger` | C++ 调试专家 | [agents/cpp-debugger.md](agents/cpp-debugger.md) |
+| `cpp-reviewer` | C++ 代码审查专家 | [agents/cpp-reviewer.md](agents/cpp-reviewer.md) |
+| `build-system-expert` | 构建系统专家 | [agents/build-system-expert.md](agents/build-system-expert.md) |
+| `code-reviewer` | 代码审查专家 | [agents/code-reviewer.md](agents/code-reviewer.md) |
+| `code-quality-reviewer` | 代码质量审查专家 | [agents/code-quality-reviewer.md](agents/code-quality-reviewer.md) |
+| `codebase-navigator` | 代码库导航专家 | [agents/codebase-navigator.md](agents/codebase-navigator.md) |
+| `debugger` | 调试专家 | [agents/debugger.md](agents/debugger.md) |
+| `multi-round-reviewer` | 多轮审查专家 | [agents/multi-round-reviewer.md](agents/multi-round-reviewer.md) |
+| `performance-reviewer` | 性能审查专家 | [agents/performance-reviewer.md](agents/performance-reviewer.md) |
+| `pr-creator` | PR 创建专家 | [agents/pr-creator.md](agents/pr-creator.md) |
+| `quality-gate` | 质量关卡专家 | [agents/quality-gate.md](agents/quality-gate.md) |
+| `quality-pipeline` | 质量流水线专家 | [agents/quality-pipeline.md](agents/quality-pipeline.md) |
+| `regression-guard` | 回归测试守护专家 | [agents/regression-guard.md](agents/regression-guard.md) |
+| `security-reviewer` | 安全审查专家 | [agents/security-reviewer.md](agents/security-reviewer.md) |
+| `test-writer` | 测试用例编写专家 | [agents/test-writer.md](agents/test-writer.md) |
+| `upstream-tracker` | 上游变更追踪专家 | [agents/upstream-tracker.md](agents/upstream-tracker.md) |
+
+### 通用技能（参考开源社区最佳实践）
+
+| 技能名称 | 功能描述 | 文件位置 | 参考来源 |
+|----------|----------|----------|----------|
+| `graphs` | 图算法实现（DFS, BFS, Dijkstra, Union-Find） | [skills/graphs/](skills/graphs/) | 经典算法实现，参考计算机科学教育资料 |
+| `cmake` | CMake 构建系统最佳实践 | [skills/cmake/](skills/cmake/) | 参考 CMake 官方文档和社区最佳实践 |
+| `python-testing-patterns` | Python 测试策略和模式 | [skills/python-testing-patterns/](skills/python-testing-patterns/) | 参考 pytest 官方文档和 Python 测试社区 |
+| `responsive-design` | 响应式设计实现 | [skills/responsive-design/](skills/responsive-design/) | 参考现代 CSS 和前端社区最佳实践 |
+| `receiving-code-review` | 代码审查反馈处理 | [skills/receiving-code-review/](skills/receiving-code-review/) | 参考软件工程社区代码审查最佳实践 |
+| `drafter` | 技术图表生成 | [skills/drafter/](skills/drafter/) | 参考技术文档可视化最佳实践 |
+| `kb-retriever` | 知识库检索 | [skills/kb-retriever/](skills/kb-retriever/) | 参考 RAG 和信息检索社区实践 |
 
 ## 📚 文档
 
@@ -134,7 +160,59 @@ print(f"PR 链接：{result.pr_url}")
 
 ## 🙏 致谢
 
-- [vllm-ascend](https://github.com/vllm-project/vllm-ascend) - 项目灵感来源
+### 项目灵感
+- [vllm-ascend](https://github.com/vllm-project/vllm-ascend) - 项目灵感来源，提供昇腾 NPU 适配的 vLLM 推理框架
+
+### 开源社区参考
+
+本项目的通用技能模块参考了以下开源社区的最佳实践：
+
+#### 算法与数据结构
+- **Graph Algorithms** - 经典图算法实现参考了计算机科学教育资料和开源算法库
+  - [The Algorithms - Python](https://github.com/TheAlgorithms/Python)
+  - [CLRS 算法导论](https://mitpress.mit.edu/9780262033848/introduction-to-algorithms/) 经典算法思想
+  - Python 标准库和开源社区的算法实现
+
+#### 构建系统
+- **CMake** - 参考 CMake 官方文档和社区最佳实践
+  - [CMake 官方文档](https://cmake.org/cmake/help/latest/)
+  - [Modern CMake](https://cliutils.gitlab.io/modern-cmake/)
+  - [CMake Best Practices](https://crascit.com/professional-cmake/)
+
+#### 测试框架
+- **Python Testing Patterns** - 参考 Python 测试社区最佳实践
+  - [pytest 官方文档](https://docs.pytest.org/)
+  - [Python Testing with pytest](https://pragprog.com/titles/bopytest2/python-testing-with-pytest-second-edition/)
+  - [Test-Driven Development](https://www.obeythetestinggoat.com/pages/book.html)
+
+#### 前端开发
+- **Responsive Design** - 参考现代 CSS 和前端社区最佳实践
+  - [MDN Web Docs](https://developer.mozilla.org/)
+  - [CSS-Tricks](https://css-tricks.com/)
+  - [Smashing Magazine](https://www.smashingmagazine.com/)
+
+#### 软件工程
+- **Code Review** - 参考软件工程社区代码审查最佳实践
+  - [Google Engineering Practices](https://google.github.io/eng-practices/)
+  - [Code Review Best Practices](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/)
+  - [The Art of Readable Code](https://www.oreilly.com/library/view/the-art-of/9781449318482/)
+
+#### 数据可视化
+- **Technical Diagrams** - 参考技术文档可视化最佳实践
+  - [Mermaid](https://mermaid-js.github.io/mermaid/#/) 图表语法
+  - [PlantUML](https://plantuml.com/) UML 图表
+  - [Diagrams as Code](https://diagrams.mingrammer.com/) 图表即代码
+
+#### 信息检索
+- **Knowledge Retrieval** - 参考 RAG 和信息检索社区实践
+  - [LangChain](https://github.com/langchain-ai/langchain) RAG 框架
+  - [LlamaIndex](https://github.com/run-llama/llama_index) 数据框架
+  - [Haystack](https://github.com/deepset-ai/haystack) NLP 框架
+
+### 特别感谢
+
+- [vllm-ascend](https://github.com/vllm-project/vllm-ascend) 项目团队 - 提供昇腾 NPU 适配的 vLLM 推理框架
+- [Qoder](https://github.com/Qoder-AI/Qoder) 团队 - AI Agent 开发框架
 - 所有贡献者和使用者
 
 ## 📧 联系方式

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "graphs",
+  "owner": "pluginagentmarketplace",
+  "repo": "custom-plugin-data-structures-algorithms",
+  "path": "skills/graphs",
+  "branch": "main",
+  "sha": "57a7bb2457eaec355794190002874cf24c1bb884",
+  "source": "manual"
+}
