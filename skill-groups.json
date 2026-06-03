@@ -1,0 +1,73 @@
+{
+  "skill_groups": {
+    "programming": {
+      "name": "编程开发组",
+      "description": "代码编写、测试、调试相关技能",
+      "skills": [
+        "python-testing-patterns",
+        "graphs",
+        "cmake"
+      ],
+      "auto_activate_on": [
+        "写测试",
+        "测试代码",
+        "pytest",
+        "图算法",
+        "CMake",
+        "构建配置"
+      ]
+    },
+    "review": {
+      "name": "代码审查组",
+      "description": "代码审查、质量检查相关技能",
+      "skills": [
+        "receiving-code-review"
+      ],
+      "auto_activate_on": [
+        "代码审查",
+        "code review",
+        "审查反馈"
+      ]
+    },
+    "documentation": {
+      "name": "文档与知识组",
+      "description": "文档生成、知识检索相关技能",
+      "skills": [
+        "kb-retriever",
+        "drafter"
+      ],
+      "auto_activate_on": [
+        "知识库",
+        "检索",
+        "文档",
+        "图表",
+        "架构图"
+      ]
+    },
+    "deployment": {
+      "name": "部署与设计组",
+      "description": "部署、前端设计相关技能",
+      "skills": [
+        "vercel-deploy",
+        "responsive-design"
+      ],
+      "auto_activate_on": [
+        "部署",
+        "vercel",
+        "响应式",
+        "前端设计"
+      ]
+    }
+  },
+  "default_group": "programming",
+  "load_strategy": "on_demand",
+  "description_compression": {
+    "enabled": true,
+    "max_words": 50,
+    "keep_sections": [
+      "When to Use This Skill",
+      "Quick Start",
+      "Core Concepts"
+    ]
+  }
+}

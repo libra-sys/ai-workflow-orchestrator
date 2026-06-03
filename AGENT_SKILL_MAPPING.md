@@ -270,6 +270,48 @@ graph TD
 
 ---
 
+## 上下文优化配置
+
+### Skill分组管理
+
+采用按需加载策略，避免全局加载所有Skill：
+
+| 分组 | 包含Skill | 触发条件 |
+|------|----------|----------|
+| 编程开发组 | python-testing-patterns, graphs, cmake | 写测试、图算法、CMake配置 |
+| 代码审查组 | receiving-code-review | 代码审查、审查反馈 |
+| 文档知识组 | kb-retriever, drafter | 知识库、图表生成 |
+| 部署设计组 | vercel-deploy, responsive-design | 部署、前端设计 |
+
+**配置文件**：`skill-groups.json`
+
+### 子智能体使用策略
+
+为大任务创建子智能体，隔离上下文污染：
+
+| 子智能体 | 用途 | 输出 |
+|----------|------|------|
+| code-analyzer | 分析代码库结构 | 摘要（200字内） |
+| test-executor | 执行测试 | 通过/失败数量 |
+| file-reader | 读取多个文件 | 文件摘要 |
+| git-analyzer | 分析Git历史 | 变更摘要 |
+| error-analyzer | 分析错误日志 | 根因分析 |
+
+**配置文件**：`subagents.json`
+
+### 规则文件精简
+
+提供轻量级规则摘要，按需加载完整规则：
+
+| Agent | 完整规则 | 精简规则 |
+|-------|----------|----------|
+| workflow-orchestrator | rules/workflow-orchestrator.md (176行) | rules-compact/workflow-orchestrator.md (32行) |
+| bug-fixer | rules/bug-fixer.md (235行) | rules-compact/bug-fixer.md (46行) |
+| issue-analyzer | rules/issue-analyzer.md (234行) | rules-compact/issue-analyzer.md (54行) |
+
+**压缩率**：平均80%以上
+
 ## 更新日志
 
 - **v1.0.0**：初始版本，定义 Agent 技能配置和 6A 工作流映射
+- **v1.1.0**：添加上下文优化配置，支持Skill分组、子智能体和规则精简

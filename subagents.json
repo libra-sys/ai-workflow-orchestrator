@@ -1,0 +1,141 @@
+{
+  "subagents": {
+    "code-analyzer": {
+      "name": "代码分析子智能体",
+      "description": "分析代码库结构和依赖关系，返回摘要",
+      "purpose": "隔离上下文污染，避免大量代码进入主上下文",
+      "triggers": [
+        "分析代码库",
+        "代码结构",
+        "依赖关系",
+        "调用链"
+      ],
+      "input": {
+        "files": "需要分析的文件列表或目录",
+        "query": "具体分析需求"
+      },
+      "output": {
+        "summary": "分析结果摘要（200字以内）",
+        "key_files": ["关键文件路径列表"],
+        "dependencies": ["依赖关系说明"],
+        "suggestions": ["建议"]
+      },
+      "context_isolation": true,
+      "max_context_tokens": 5000
+    },
+    "test-executor": {
+      "name": "测试执行子智能体",
+      "description": "执行测试并返回结果摘要",
+      "purpose": "隔离测试输出，只返回关键结果",
+      "triggers": [
+        "运行测试",
+        "执行测试",
+        "测试结果"
+      ],
+      "input": {
+        "test_path": "测试文件或目录",
+        "test_type": "单元测试/集成测试/性能测试",
+        "options": "pytest参数"
+      },
+      "output": {
+        "passed": "通过数量",
+        "failed": "失败数量",
+        "errors": "错误数量",
+        "failure_summary": ["失败测试摘要"],
+        "coverage": "覆盖率（如有）"
+      },
+      "context_isolation": true,
+      "max_context_tokens": 2000
+    },
+    "file-reader": {
+      "name": "文件读取子智能体",
+      "description": "读取多个文件并返回摘要",
+      "purpose": "避免大量文件内容进入主上下文",
+      "triggers": [
+        "读取文件",
+        "查看文件",
+        "文件内容"
+      ],
+      "input": {
+        "files": ["文件路径列表"],
+        "query": "需要查找的信息"
+      },
+      "output": {
+        "file_summaries": {
+          "文件路径": "文件摘要（100字以内）"
+        },
+        "relevant_sections": ["相关代码片段"],
+        "answer": "针对query的回答"
+      },
+      "context_isolation": true,
+      "max_context_tokens": 3000
+    },
+    "git-analyzer": {
+      "name": "Git分析子智能体",
+      "description": "分析Git历史和变更",
+      "purpose": "隔离Git输出，只返回关键信息",
+      "triggers": [
+        "git log",
+        "git diff",
+        "提交历史",
+        "代码变更"
+      ],
+      "input": {
+        "path": "文件或目录路径",
+        "since": "时间范围",
+        "query": "具体分析需求"
+      },
+      "output": {
+        "recent_changes": "最近变更摘要",
+        "contributors": ["贡献者列表"],
+        "change_frequency": "变更频率",
+        "key_commits": ["关键提交"]
+      },
+      "context_isolation": true,
+      "max_context_tokens": 2000
+    },
+    "error-analyzer": {
+      "name": "错误分析子智能体",
+      "description": "分析错误日志和堆栈追踪",
+      "purpose": "隔离大量日志，只返回根因分析",
+      "triggers": [
+        "错误日志",
+        "堆栈追踪",
+        "异常分析",
+        "crash分析"
+      ],
+      "input": {
+        "error_log": "错误日志内容",
+        "context": "相关代码上下文"
+      },
+      "output": {
+        "error_type": "错误类型",
+        "root_cause": "根因分析",
+        "affected_files": ["受影响文件"],
+        "suggested_fix": "建议修复方案",
+        "severity": "严重程度"
+      },
+      "context_isolation": true,
+      "max_context_tokens": 2000
+    }
+  },
+  "orchestration": {
+    "auto_delegate": true,
+    "combine_results": true,
+    "max_parallel_subagents": 3,
+    "timeout_seconds": 300
+  },
+  "best_practices": {
+    "always_use_subagent_for": [
+      "读取超过5个文件",
+      "运行测试套件",
+      "分析Git历史",
+      "处理大型日志"
+    ],
+    "never_use_subagent_for": [
+      "简单文件读取",
+      "单个命令执行",
+      "快速查询"
+    ]
+  }
+}
