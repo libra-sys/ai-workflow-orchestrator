@@ -1,6 +1,6 @@
 ---
 name: python-testing-patterns
-description: Implement comprehensive testing strategies with pytest, fixtures, mocking, and test-driven development. Use when writing Python tests, setting up test suites, or implementing testing best practices.
+description: Python测试策略：pytest、fixtures、mocking、TDD。用于编写测试、设置测试套件、实现测试最佳实践、Mock外部依赖、测试异步代码。
 ---
 
 # Python Testing Patterns

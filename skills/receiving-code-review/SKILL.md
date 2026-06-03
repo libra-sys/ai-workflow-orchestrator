@@ -1,6 +1,6 @@
 ---
 name: receiving-code-review
-description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
+description: 代码审查反馈处理：接收审查意见、评估建议、实施修改。用于处理代码审查反馈、改进代码质量、验证审查建议的技术正确性。
 ---
 
 # Code Review Reception
