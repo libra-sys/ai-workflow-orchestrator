@@ -82,6 +82,20 @@
         "响应式",
         "前端设计"
       ]
+    },
+    "evaluation": {
+      "name": "评估与监控组",
+      "description": "子智能体评估、性能监控相关技能",
+      "skills": [
+        "subagent-evaluator"
+      ],
+      "auto_activate_on": [
+        "评估子智能体",
+        "性能测试",
+        "质量评估",
+        "监控",
+        "诊断"
+      ]
     }
   },
   "default_group": "programming",
