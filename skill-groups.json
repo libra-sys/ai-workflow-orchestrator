@@ -1,4 +1,29 @@
 {
+  "_meta": {
+    "description": "Skill分组管理配置",
+    "version": "1.1.0",
+    "enterprise_features": {
+      "permission_control": {
+        "enabled": true,
+        "approval_flow": false,
+        "role_permissions": false,
+        "sandbox_isolation": true
+      },
+      "parameter_structure": {
+        "strong_semantics": true,
+        "strong_constraints": true,
+        "strong_structure": true
+      },
+      "return_schema": {
+        "required": ["status", "data", "error"],
+        "optional": ["metadata"]
+      },
+      "version_management": {
+        "changelog": true,
+        "glossary": false
+      }
+    }
+  },
   "skill_groups": {
     "programming": {
       "name": "编程开发组",
