@@ -258,12 +258,6 @@ print(f"PR 链接：{result.pr_url}")
   - [LlamaIndex](https://github.com/run-llama/llama_index) 数据框架
   - [Haystack](https://github.com/deepset-ai/haystack) NLP 框架
 
-### 特别感谢
-
-- [vllm-ascend](https://github.com/vllm-project/vllm-ascend) 项目团队 - 提供昇腾 NPU 适配的 vLLM 推理框架
-- [Qoder](https://github.com/Qoder-AI/Qoder) 团队 - AI Agent 开发框架
-- 所有贡献者和使用者
-
 ## 📧 联系方式
 
 - GitHub: [@libra-sys](https://github.com/libra-sys)
