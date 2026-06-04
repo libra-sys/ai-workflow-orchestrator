@@ -1,4 +1,14 @@
 {
+  "_meta": {
+    "description": "子智能体配置 - 上下文隔离的临时工作台",
+    "version": "1.1.0",
+    "standard": {
+      "empty_context_start": true,
+      "shared_working_directory": true,
+      "no_task_capability": true,
+      "summary_only_return": true
+    }
+  },
   "subagents": {
     "code-analyzer": {
       "name": "代码分析子智能体",
@@ -15,10 +25,18 @@
         "query": "具体分析需求"
       },
       "output": {
-        "summary": "分析结果摘要（200字以内）",
-        "key_files": ["关键文件路径列表"],
-        "dependencies": ["依赖关系说明"],
-        "suggestions": ["建议"]
+        "status": "success/error",
+        "data": {
+          "summary": "分析结果摘要（200字以内）",
+          "key_files": ["关键文件路径列表"],
+          "dependencies": ["依赖关系说明"],
+          "suggestions": ["建议"]
+        },
+        "error": null,
+        "metadata": {
+          "files_analyzed": 0,
+          "analysis_time_ms": 0
+        }
       },
       "context_isolation": true,
       "max_context_tokens": 5000
@@ -38,11 +56,19 @@
         "options": "pytest参数"
       },
       "output": {
-        "passed": "通过数量",
-        "failed": "失败数量",
-        "errors": "错误数量",
-        "failure_summary": ["失败测试摘要"],
-        "coverage": "覆盖率（如有）"
+        "status": "success/error",
+        "data": {
+          "passed": "通过数量",
+          "failed": "失败数量",
+          "errors": "错误数量",
+          "failure_summary": ["失败测试摘要"],
+          "coverage": "覆盖率（如有）"
+        },
+        "error": null,
+        "metadata": {
+          "total_tests": 0,
+          "execution_time_ms": 0
+        }
       },
       "context_isolation": true,
       "max_context_tokens": 2000
@@ -61,11 +87,19 @@
         "query": "需要查找的信息"
       },
       "output": {
-        "file_summaries": {
-          "文件路径": "文件摘要（100字以内）"
+        "status": "success/error",
+        "data": {
+          "file_summaries": {
+            "文件路径": "文件摘要（100字以内）"
+          },
+          "relevant_sections": ["相关代码片段"],
+          "answer": "针对query的回答"
         },
-        "relevant_sections": ["相关代码片段"],
-        "answer": "针对query的回答"
+        "error": null,
+        "metadata": {
+          "files_read": 0,
+          "total_lines": 0
+        }
       },
       "context_isolation": true,
       "max_context_tokens": 3000
@@ -86,10 +120,18 @@
         "query": "具体分析需求"
       },
       "output": {
-        "recent_changes": "最近变更摘要",
-        "contributors": ["贡献者列表"],
-        "change_frequency": "变更频率",
-        "key_commits": ["关键提交"]
+        "status": "success/error",
+        "data": {
+          "recent_changes": "最近变更摘要",
+          "contributors": ["贡献者列表"],
+          "change_frequency": "变更频率",
+          "key_commits": ["关键提交"]
+        },
+        "error": null,
+        "metadata": {
+          "commits_analyzed": 0,
+          "time_range": ""
+        }
       },
       "context_isolation": true,
       "max_context_tokens": 2000
@@ -109,11 +151,19 @@
         "context": "相关代码上下文"
       },
       "output": {
-        "error_type": "错误类型",
-        "root_cause": "根因分析",
-        "affected_files": ["受影响文件"],
-        "suggested_fix": "建议修复方案",
-        "severity": "严重程度"
+        "status": "success/error",
+        "data": {
+          "error_type": "错误类型",
+          "root_cause": "根因分析",
+          "affected_files": ["受影响文件"],
+          "suggested_fix": "建议修复方案",
+          "severity": "严重程度"
+        },
+        "error": null,
+        "metadata": {
+          "log_lines_processed": 0,
+          "analysis_time_ms": 0
+        }
       },
       "context_isolation": true,
       "max_context_tokens": 2000
@@ -123,19 +173,40 @@
     "auto_delegate": true,
     "combine_results": true,
     "max_parallel_subagents": 3,
-    "timeout_seconds": 300
+    "timeout_seconds": 300,
+    "sandbox_isolation": true,
+    "inherit_working_directory": true,
+    "no_recursive_subagents": true
   },
   "best_practices": {
     "always_use_subagent_for": [
       "读取超过5个文件",
       "运行测试套件",
       "分析Git历史",
-      "处理大型日志"
+      "处理大型日志",
+      "代码库结构分析",
+      "错误日志分析"
     ],
     "never_use_subagent_for": [
       "简单文件读取",
       "单个命令执行",
-      "快速查询"
-    ]
+      "快速查询",
+      "单行代码修改"
+    ],
+    "task_characteristics": {
+      "ideal": "过程很长、结论很短",
+      "examples": [
+        "查项目测试框架",
+        "收集分散信息",
+        "跑验证脚本",
+        "分析代码库结构",
+        "执行测试套件"
+      ]
+    },
+    "return_format": {
+      "required": ["status", "data", "error"],
+      "optional": ["metadata"],
+      "principle": "探索过程留在子智能体，只把结论带回主线"
+    }
   }
 }
